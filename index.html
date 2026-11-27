@@ -3,30 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aakash Chouhan | AI & ML Engineering Portfolio</title>
+    <title>Aakash Chouhan — AI & ML Engineer</title>
     
-    <!-- Inline SVG Favicon ("AC" initials) -->
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%230b0f19'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='42' fill='%233b82f6'>AC</text></svg>">
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23060709'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='40' fill='%2338bdf8'>AC</text></svg>">
 
-    <!-- Font Awesome Icons -->
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
     
     <style>
         :root {
-            --bg: #030712;
-            --surface-1: #0b0f19;
-            --surface-2: #111827;
-            --surface-border: rgba(255, 255, 255, 0.1);
-            --primary: #3b82f6;
-            --primary-glow: rgba(59, 130, 246, 0.4);
-            --accent: #8b5cf6;
-            --text-main: #f9fafb;
-            --text-sub: #9ca3af;
-            --card-hover: rgba(255, 255, 255, 0.03);
-            --mouse-x: 50%;
-            --mouse-y: 50%;
+            --bg: #060709;
+            --surface: #0f1117;
+            --surface-hover: #161923;
+            --border: #212633;
+            --border-active: #3b82f6;
+            --text-main: #f8fafc;
+            --text-sub: #94a3b8;
+            --accent: #38bdf8;
+            --accent-glow: rgba(56, 189, 248, 0.15);
         }
 
         * {
@@ -34,317 +31,285 @@
             padding: 0;
             box-sizing: border-box;
             scroll-behavior: smooth;
-            -webkit-tap-highlight-color: transparent;
         }
 
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: var(--bg);
             color: var(--text-main);
-            line-height: 1.7;
+            line-height: 1.6;
             overflow-x: hidden;
-            position: relative;
-        }
-
-        /* Dynamic Cursor Glow Backdrop */
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background: radial-gradient(600px circle at var(--mouse-x) var(--mouse-y), rgba(59, 130, 246, 0.12), transparent 40%);
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        #canvas-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: 0;
-            pointer-events: none;
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1100px;
             margin: 0 auto;
-            padding: 0 1.5rem;
-            position: relative;
-            z-index: 1;
+            padding: 0 2rem;
         }
 
-        /* Responsive Navigation Bar */
+        /* Glass Floating Navigation */
         nav {
             position: fixed;
-            top: 1rem;
+            top: 1.5rem;
             left: 50%;
             transform: translateX(-50%);
-            width: 92%;
-            max-width: 1100px;
-            background: rgba(11, 15, 25, 0.85);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid var(--surface-border);
+            width: 90%;
+            max-width: 1000px;
+            background: rgba(15, 17, 23, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
             border-radius: 99px;
             z-index: 100;
-            padding: 0.8rem 1.5rem;
+            padding: 0.75rem 2rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
         }
 
         .logo {
+            font-family: 'JetBrains Mono', monospace;
             font-weight: 700;
-            font-size: 1.1rem;
+            font-size: 0.95rem;
             color: var(--text-main);
             text-decoration: none;
-            letter-spacing: -0.3px;
             display: flex;
             align-items: center;
             gap: 0.5rem;
         }
 
-        .logo-badge {
-            width: 28px;
-            height: 28px;
+        .logo-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
             border-radius: 50%;
-            background: var(--primary);
-            color: white;
-            font-size: 0.75rem;
-            font-weight: 800;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .logo span {
-            color: var(--primary);
+            box-shadow: 0 0 10px var(--accent);
         }
 
         .nav-links {
             display: flex;
             list-style: none;
-            gap: 1.8rem;
+            gap: 1.5rem;
         }
 
         .nav-links a {
             color: var(--text-sub);
             text-decoration: none;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             font-weight: 500;
-            transition: 0.3s;
+            transition: color 0.2s;
         }
 
         .nav-links a:hover {
-            color: var(--primary);
+            color: var(--accent);
         }
 
-        /* Mobile Controls & Hamburger Menu */
-        .mobile-toggle {
-            display: none;
-            background: none;
-            border: none;
-            color: var(--text-main);
-            font-size: 1.3rem;
-            cursor: pointer;
-            padding: 0.2rem;
-        }
-
-        /* Hero Section */
+        /* Hero Section with Interactive Terminal Box */
         .hero {
             min-height: 100vh;
-            display: flex;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 3rem;
             align-items: center;
             padding-top: 6rem;
-            padding-bottom: 2rem;
         }
 
-        .hero-badge {
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 4vw, 3.8rem);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -1px;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero-content h1 span {
+            color: var(--accent);
+        }
+
+        .hero-content p {
+            font-size: 1.05rem;
+            color: var(--text-sub);
+            margin-bottom: 2rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--text-main);
+            color: var(--bg);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.9rem;
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            background: rgba(59, 130, 246, 0.1);
-            border: 1px solid rgba(59, 130, 246, 0.25);
-            color: var(--primary);
-            padding: 0.4rem 1rem;
-            border-radius: 99px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 1.5rem;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+            cursor: pointer;
         }
 
-        .hero h1 {
-            font-size: clamp(2.4rem, 6vw, 4.5rem);
-            font-weight: 800;
-            line-height: 1.1;
-            margin-bottom: 1.5rem;
-            background: linear-gradient(135deg, #ffffff 30%, #93c5fd 70%, #c084fc 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        .btn:hover {
+            background: var(--accent);
+            box-shadow: 0 0 20px var(--accent-glow);
         }
 
-        .hero p {
-            font-size: clamp(1rem, 2vw, 1.25rem);
-            color: var(--text-sub);
-            max-width: 750px;
-            margin-bottom: 2.5rem;
+        .btn-outline {
+            background: var(--surface);
+            color: var(--text-main);
+            border-color: var(--border);
         }
 
-        .hero-actions {
+        .btn-outline:hover {
+            background: var(--surface-hover);
+            border-color: var(--accent);
+            box-shadow: none;
+        }
+
+        /* Interactive Terminal Card */
+        .terminal-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .terminal-header {
+            background: #0b0d12;
+            padding: 0.75rem 1rem;
             display: flex;
-            gap: 1rem;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .terminal-dots {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .t-dot { width: 10px; height: 10px; border-radius: 50%; }
+        .t-red { background: #ef4444; }
+        .t-yellow { background: #f59e0b; }
+        .t-green { background: #10b981; }
+
+        .terminal-body {
+            padding: 1.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            min-height: 220px;
+            max-height: 280px;
+            overflow-y: auto;
+        }
+
+        .t-line { margin-bottom: 0.5rem; color: var(--text-sub); }
+        .t-cmd { color: var(--accent); }
+        .t-output { color: #cbd5e1; margin-bottom: 1rem; line-height: 1.5; }
+
+        .terminal-cmds {
+            background: #0b0d12;
+            padding: 0.6rem 1rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 0.5rem;
             flex-wrap: wrap;
         }
 
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-            gap: 1rem;
-            margin-top: 3.5rem;
-        }
-
-        .stat-card {
-            background: var(--surface-1);
-            border: 1px solid var(--surface-border);
-            padding: 1.2rem;
-            border-radius: 16px;
-            text-align: center;
-            backdrop-filter: blur(8px);
-        }
-
-        .stat-number {
-            font-size: 1.8rem;
-            font-weight: 800;
-            color: var(--primary);
-            margin-bottom: 0.2rem;
-        }
-
-        .stat-label {
-            font-size: 0.8rem;
+        .cmd-chip {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
             color: var(--text-sub);
-        }
-
-        /* Interactive Buttons */
-        .btn {
-            padding: 0.85rem 1.6rem;
-            border-radius: 12px;
-            font-weight: 600;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.6rem;
-            transition: all 0.3s ease;
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
             cursor: pointer;
-            border: none;
-            font-size: 0.95rem;
+            transition: all 0.2s;
         }
 
-        .btn-primary {
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            color: white;
-            box-shadow: 0 10px 25px var(--primary-glow);
+        .cmd-chip:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-glow);
         }
 
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 15px 35px var(--primary-glow);
-        }
-
-        .btn-secondary {
-            background: var(--surface-1);
-            color: var(--text-main);
-            border: 1px solid var(--surface-border);
-        }
-
-        .btn-secondary:hover {
-            background: var(--surface-2);
-            border-color: var(--primary);
-        }
-
-        /* Skills Filterable Section */
+        /* Sections */
         section {
             padding: 5rem 0;
-        }
-
-        .section-header {
-            margin-bottom: 2.5rem;
+            border-bottom: 1px solid var(--border);
         }
 
         .section-title {
-            font-size: clamp(1.8rem, 4vw, 2.2rem);
+            font-size: 1.8rem;
             font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
-
-        .filter-container {
+            margin-bottom: 2rem;
+            letter-spacing: -0.5px;
             display: flex;
-            gap: 0.6rem;
-            overflow-x: auto;
-            padding-bottom: 0.8rem;
-            margin-bottom: 1.5rem;
-            scrollbar-width: none;
+            align-items: center;
+            gap: 0.75rem;
         }
 
-        .filter-container::-webkit-scrollbar {
-            display: none;
+        /* Interactive Skill Matrix Tabs */
+        .skills-tabs {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
         }
 
-        .filter-btn {
-            white-space: nowrap;
-            background: var(--surface-1);
-            border: 1px solid var(--surface-border);
+        .tab-btn {
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--surface);
+            border: 1px solid var(--border);
             color: var(--text-sub);
             padding: 0.5rem 1.1rem;
-            border-radius: 99px;
+            border-radius: 6px;
             cursor: pointer;
-            transition: 0.3s;
-            font-size: 0.85rem;
-            font-weight: 500;
+            font-size: 0.8rem;
+            transition: all 0.2s;
         }
 
-        .filter-btn.active, .filter-btn:hover {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--accent-glow);
+            border-color: var(--accent);
+            color: var(--accent);
         }
 
-        .skills-container {
+        .skills-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 1.2rem;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.25rem;
         }
 
-        .skill-box {
-            background: var(--surface-1);
-            border: 1px solid var(--surface-border);
-            border-radius: 16px;
+        .skill-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
             padding: 1.5rem;
-            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s;
-            transform-style: preserve-3d;
+            transition: transform 0.2s, border-color 0.2s;
         }
 
-        .skill-box:hover {
-            border-color: var(--primary);
-            background: var(--card-hover);
+        .skill-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent);
         }
 
-        .skill-box h3 {
-            font-size: 1.05rem;
+        .skill-card h3 {
+            font-size: 1rem;
             margin-bottom: 1rem;
             display: flex;
             align-items: center;
-            gap: 0.6rem;
-            color: var(--primary);
+            gap: 0.5rem;
         }
 
-        .tags {
+        .tag-list {
             display: flex;
             flex-wrap: wrap;
             gap: 0.4rem;
@@ -352,15 +317,15 @@
 
         .tag {
             font-family: 'JetBrains Mono', monospace;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            color: #d1d5db;
-            padding: 0.25rem 0.6rem;
-            border-radius: 6px;
-            font-size: 0.78rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            color: var(--text-sub);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
         }
 
-        /* Interactive 3D Projects Cards */
+        /* Projects Grid with Interactive Expansion */
         .projects-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -368,79 +333,105 @@
         }
 
         .project-card {
-            background: var(--surface-1);
-            border: 1px solid var(--surface-border);
-            border-radius: 20px;
-            padding: 1.8rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
             position: relative;
-            overflow: hidden;
-            transition: transform 0.2s ease, border-color 0.3s ease;
-            transform-style: preserve-3d;
         }
 
         .project-card:hover {
             border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
         }
 
         .project-type {
-            font-size: 0.78rem;
             font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
             color: var(--accent);
             text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.75rem;
+            letter-spacing: 0.5px;
         }
 
         .project-card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+            margin-bottom: 0.75rem;
         }
 
         .project-card p {
             color: var(--text-sub);
-            font-size: 0.92rem;
-            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            margin-bottom: 1.25rem;
         }
 
-        .card-actions {
+        .project-details {
+            display: none;
+            font-size: 0.85rem;
+            color: #cbd5e1;
+            background: rgba(255, 255, 255, 0.02);
+            border-left: 2px solid var(--accent);
+            padding: 0.75rem 1rem;
+            margin-bottom: 1.25rem;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .project-details.open {
+            display: block;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .project-actions {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-top: auto;
             padding-top: 1rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-top: 1px solid var(--border);
+            gap: 0.5rem;
         }
 
-        .read-more {
-            color: var(--primary);
-            font-weight: 600;
+        .detail-toggle {
+            background: none;
+            border: none;
+            color: var(--text-sub);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            transition: color 0.2s;
+        }
+
+        .detail-toggle:hover {
+            color: var(--accent);
+        }
+
+        .project-link {
+            color: var(--text-main);
             text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
             display: inline-flex;
             align-items: center;
             gap: 0.4rem;
-            cursor: pointer;
-            font-size: 0.9rem;
+            transition: color 0.2s;
         }
 
-        .repo-link {
-            color: var(--text-sub);
-            font-size: 1.2rem;
-            transition: 0.3s;
-            padding: 0.3rem;
+        .project-link:hover {
+            color: var(--accent);
         }
 
-        .repo-link:hover {
-            color: var(--primary);
-        }
-
-        /* Publication Card */
+        /* Research Box */
         .pub-card {
-            background: linear-gradient(135deg, var(--surface-1), var(--surface-2));
-            border: 1px solid var(--surface-border);
-            border-radius: 20px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
             padding: 2rem;
             position: relative;
         }
@@ -448,484 +439,352 @@
         .pub-card::before {
             content: '';
             position: absolute;
-            left: 0;
             top: 0;
+            left: 0;
+            width: 4px;
             height: 100%;
-            width: 5px;
-            background: linear-gradient(to bottom, var(--primary), var(--accent));
-            border-radius: 20px 0 0 20px;
+            background: var(--accent);
+            border-radius: 12px 0 0 12px;
         }
 
-        /* Credentials Styles */
-        .cert-item {
-            margin-bottom: 1rem;
-            border-bottom: 1px solid var(--surface-border);
-            padding-bottom: 0.8rem;
+        /* Interactive Education Grid */
+        .edu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .edu-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            position: relative;
+        }
+
+        .edu-card:hover {
+            border-color: var(--accent);
+            background: var(--surface-hover);
+        }
+
+        .edu-card.active {
+            border-color: var(--accent);
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .edu-header {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
+            gap: 0.5rem;
         }
 
-        .cert-item:last-child {
-            border-bottom: none;
-            margin-bottom: 0;
-            padding-bottom: 0;
-        }
-
-        .cert-link {
-            color: var(--primary);
-            font-size: 0.82rem;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.3rem;
-            transition: 0.2s;
-            margin-top: 0.3rem;
-        }
-
-        /* Mobile Drawers & Bottom Modals */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(3, 7, 18, 0.85);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            z-index: 1000;
-            justify-content: center;
-            align-items: center;
-            padding: 1rem;
-        }
-
-        .modal-content {
-            background: var(--surface-1);
-            border: 1px solid var(--surface-border);
-            border-radius: 20px;
-            max-width: 650px;
-            width: 100%;
-            padding: 2rem;
-            position: relative;
-            max-height: 85vh;
-            overflow-y: auto;
-            animation: modalUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        @keyframes modalUp {
-            from { transform: translateY(30px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-
-        .close-modal {
-            position: absolute;
-            top: 1.2rem;
-            right: 1.2rem;
-            font-size: 1.4rem;
+        .edu-year {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
             color: var(--text-sub);
-            cursor: pointer;
-            width: 32px;
-            height: 32px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(255, 255, 255, 0.04);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            white-space: nowrap;
         }
 
-        /* Footer & Social Grid */
+        .edu-cgpa {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--accent);
+            margin-top: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .edu-extra {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, margin-top 0.3s ease;
+            font-size: 0.85rem;
+            color: var(--text-sub);
+        }
+
+        .edu-card.active .edu-extra {
+            max-height: 140px;
+            margin-top: 1rem;
+            padding-top: 0.85rem;
+            border-top: 1px dashed var(--border);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Footer */
         footer {
-            border-top: 1px solid var(--surface-border);
-            padding: 3rem 0 2rem;
-            background: var(--surface-1);
+            padding: 3rem 0;
             text-align: center;
+            color: var(--text-sub);
+            font-size: 0.85rem;
         }
 
-        .social-grid {
-            display: flex;
-            justify-content: center;
-            gap: 1.2rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .social-btn {
-            width: 45px;
-            height: 45px;
-            border-radius: 50%;
-            background: var(--surface-2);
-            border: 1px solid var(--surface-border);
-            color: var(--text-main);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.1rem;
-            transition: 0.3s;
-            text-decoration: none;
-        }
-
-        .social-btn:hover {
-            background: var(--primary);
-            border-color: var(--primary);
-            transform: translateY(-3px);
-        }
-
-        /* Floating Quick Action FAB for Mobile */
-        .mobile-fab {
-            display: none;
-            position: fixed;
-            bottom: 1.5rem;
-            right: 1.5rem;
-            width: 52px;
-            height: 52px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            color: white;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.3rem;
-            box-shadow: 0 10px 25px var(--primary-glow);
-            z-index: 99;
-            text-decoration: none;
-        }
-
-        /* Mobile Layout & Adaptive Styling */
-        @media (max-width: 768px) {
-            .mobile-toggle {
-                display: block;
+        @media (max-width: 850px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding-top: 8rem;
             }
-
             .nav-links {
-                position: fixed;
-                top: 5rem;
-                left: 50%;
-                transform: translateX(-50%) translateY(-20px);
-                width: 92%;
-                background: var(--surface-1);
-                border: 1px solid var(--surface-border);
-                border-radius: 20px;
-                flex-direction: column;
-                padding: 1.5rem;
-                gap: 1.2rem;
-                opacity: 0;
-                pointer-events: none;
-                transition: all 0.3s ease;
-                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
-            }
-
-            .nav-links.active {
-                opacity: 1;
-                pointer-events: auto;
-                transform: translateX(-50%) translateY(0);
-            }
-
-            .hero-actions {
-                flex-direction: column;
-            }
-
-            .btn {
-                width: 100%;
-            }
-
-            .mobile-fab {
-                display: flex;
-            }
-
-            .modal {
-                align-items: flex-end;
-                padding: 0;
-            }
-
-            .modal-content {
-                border-radius: 24px 24px 0 0;
-                max-height: 80vh;
+                display: none;
             }
         }
     </style>
 </head>
 <body>
 
-    <canvas id="canvas-bg"></canvas>
-
-    <!-- Floating Action Button for Mobile -->
-    <a href="mailto:aakashchouhan0802@gmail.com" class="mobile-fab" title="Contact Me">
-        <i class="fas fa-paper-plane"></i>
-    </a>
-
-    <!-- Navigation -->
+    <!-- Floating Navigation -->
     <nav>
         <a href="#" class="logo">
-            <span class="logo-badge">AC</span>
-            Aakash <span>Chouhan</span>
+            <div class="logo-dot"></div>
+            Aakash Chouhan
         </a>
-        <button class="mobile-toggle" onclick="toggleNav()" aria-label="Toggle Navigation Menu">
-            <i class="fas fa-bars" id="nav-icon"></i>
-        </button>
-        <ul class="nav-links" id="nav-links">
-            <li><a href="#about" onclick="closeNav()">About</a></li>
-            <li><a href="#skills" onclick="closeNav()">Skills</a></li>
-            <li><a href="#projects" onclick="closeNav()">Projects</a></li>
-            <li><a href="#publications" onclick="closeNav()">Research</a></li>
-            <li><a href="#education" onclick="closeNav()">Education</a></li>
+        <ul class="nav-links">
+            <li><a href="#about">Terminal</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#research">Research</a></li>
+            <li><a href="#education">Education</a></li>
         </ul>
     </nav>
 
     <div class="container">
 
-        <!-- Hero Section -->
+        <!-- Hero Section + Interactive Terminal -->
         <section id="about" class="hero">
-            <div>
-                <div class="hero-badge"><i class="fas fa-microchip"></i> M.Tech Researcher & AI Engineer</div>
-                <h1>AAKASH CHOUHAN</h1>
-                <p>Architecting secure, decentralized machine learning systems, privacy-preserving IoT solutions, and Generative AI frameworks. Specializing in Federated Learning, Natural Language Processing, MLOps, and Cyber Security.</p>
-                
-                <div class="hero-actions">
-                    <a href="https://github.com/Aakash001Chouhan" target="_blank" class="btn btn-primary"><i class="fab fa-github"></i> GitHub Profile</a>
-                    <a href="https://www.linkedin.com/in/aakash-chouhan/" target="_blank" class="btn btn-secondary"><i class="fab fa-linkedin"></i> LinkedIn</a>
-                    <a href="mailto:aakashchouhan0802@gmail.com" class="btn btn-secondary"><i class="fas fa-envelope"></i> Email Me</a>
+            <div class="hero-content">
+                <h1>Architecting <span>Decentralized</span> AI & Systems.</h1>
+                <p>M.Tech Researcher and AI Engineer specializing in Federated Learning, IoT Cyber Security, and scalable machine learning frameworks.</p>
+                <div class="btn-group">
+                    <a href="mailto:aakashchouhan0802@gmail.com" class="btn"><i class="fas fa-paper-plane"></i> Let's Connect</a>
+                    <a href="https://github.com/Aakash001Chouhan" target="_blank" class="btn btn-outline"><i class="fab fa-github"></i> GitHub Profile</a>
                 </div>
+            </div>
 
-                <div class="stats-grid">
-                    <div class="stat-card">
-                        <div class="stat-number">8.23</div>
-                        <div class="stat-label">M.Tech CGPA</div>
+            <!-- Interactive Terminal Widget -->
+            <div class="terminal-box">
+                <div class="terminal-header">
+                    <div class="terminal-dots">
+                        <div class="t-dot t-red"></div>
+                        <div class="t-dot t-yellow"></div>
+                        <div class="t-dot t-green"></div>
                     </div>
-                    <div class="stat-card">
-                        <div class="stat-number">1+</div>
-                        <div class="stat-label">Published Research</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-number">5+</div>
-                        <div class="stat-label">Verified Certifications</div>
-                    </div>
+                    <span style="font-family: 'JetBrains Mono'; font-size: 0.75rem; color: var(--text-sub);">aakash@portfolio:~</span>
+                </div>
+                <div class="terminal-body" id="terminal-output">
+                    <div class="t-line">> <span class="t-cmd">whoami</span></div>
+                    <div class="t-output">AI Engineer & M.Tech Researcher from SGSITS Indore.</div>
+                    <div class="t-line">> <span class="t-cmd">cat current_focus.txt</span></div>
+                    <div class="t-output">Federated Learning (Flower, FedProx), PyTorch, IoT Edge Security, and NLP Pipelines.</div>
+                </div>
+                <div class="terminal-cmds">
+                    <button class="cmd-chip" onclick="runTerminalCmd('education')">./education.sh</button>
+                    <button class="cmd-chip" onclick="runTerminalCmd('stack')">cat stack.json</button>
+                    <button class="cmd-chip" onclick="runTerminalCmd('research')">--research</button>
+                    <button class="cmd-chip" onclick="runTerminalCmd('clear')">clear</button>
                 </div>
             </div>
         </section>
 
-        <!-- Filterable Skills Section -->
+        <!-- Interactive Skills Matrix -->
         <section id="skills">
-            <div class="section-header">
-                <h2 class="section-title">Technical Skills & Expertise</h2>
-                <p style="color: var(--text-sub); font-size: 0.9rem;">Swipe horizontally or tap categories to filter</p>
+            <h2 class="section-title">Technical Stack</h2>
+            
+            <div class="skills-tabs">
+                <button class="tab-btn active" onclick="filterSkills('all', event)">All Skills</button>
+                <button class="tab-btn" onclick="filterSkills('ai', event)">AI & NLP</button>
+                <button class="tab-btn" onclick="filterSkills('ml', event)">Federated ML & Security</button>
+                <button class="tab-btn" onclick="filterSkills('ops', event)">Cloud & MLOps</button>
             </div>
 
-            <div class="filter-container">
-                <button class="filter-btn active" onclick="filterSkills('all', this)">All Skills</button>
-                <button class="filter-btn" onclick="filterSkills('ai', this)">Gen AI & NLP</button>
-                <button class="filter-btn" onclick="filterSkills('ml', this)">ML, Security & Edge</button>
-                <button class="filter-btn" onclick="filterSkills('bigdata', this)">Big Data & IoT</button>
-                <button class="filter-btn" onclick="filterSkills('ops', this)">MLOps & Cloud</button>
-            </div>
-
-            <div class="skills-container">
-                <div class="skill-box" data-category="ai">
-                    <h3><i class="fas fa-robot"></i> Generative AI & NLP</h3>
-                    <div class="tags">
+            <div class="skills-grid" id="skills-grid">
+                <div class="skill-card" data-category="ai">
+                    <h3><i class="fas fa-brain" style="color: var(--accent);"></i> Generative AI & NLP</h3>
+                    <div class="tag-list">
                         <span class="tag">Prompt Engineering</span>
-                        <span class="tag">Natural Language Processing (NLP)</span>
                         <span class="tag">RAG Architectures</span>
                         <span class="tag">LLM Integration</span>
-                        <span class="tag">Few-Shot Learning</span>
+                        <span class="tag">NLP Pipelines</span>
                     </div>
                 </div>
 
-                <div class="skill-box" data-category="ml">
-                    <h3><i class="fas fa-shield-alt"></i> Cyber Security & Federated ML</h3>
-                    <div class="tags">
-                        <span class="tag">Decentralized IDS</span>
-                        <span class="tag">Privacy-Preserving Architectures</span>
+                <div class="skill-card" data-category="ml">
+                    <h3><i class="fas fa-shield-alt" style="color: var(--accent);"></i> Security & Distributed ML</h3>
+                    <div class="tag-list">
                         <span class="tag">Flower Framework</span>
                         <span class="tag">FedAvgM / FedProx</span>
-                        <span class="tag">Network Threat Mitigation</span>
+                        <span class="tag">Decentralized IDS</span>
+                        <span class="tag">Threat Mitigation</span>
                     </div>
                 </div>
 
-                <div class="skill-box" data-category="bigdata">
-                    <h3><i class="fas fa-database"></i> Big Data & Analytics</h3>
-                    <div class="tags">
-                        <span class="tag">SQL Analytics</span>
-                        <span class="tag">Time-Series Forecasting</span>
-                        <span class="tag">Pandas & NumPy</span>
-                        <span class="tag">Feature Engineering</span>
-                        <span class="tag">Statistical Modeling</span>
-                    </div>
-                </div>
-
-                <div class="skill-box" data-category="bigdata">
-                    <h3><i class="fas fa-network-wired"></i> IoT & Embedded Systems</h3>
-                    <div class="tags">
-                        <span class="tag">Sensors & Microcontrollers</span>
-                        <span class="tag">Real-Time Control</span>
-                        <span class="tag">Edge Computing</span>
-                        <span class="tag">IoT Automation</span>
-                    </div>
-                </div>
-
-                <div class="skill-box" data-category="ml">
-                    <h3><i class="fas fa-brain"></i> Machine Learning & Vision</h3>
-                    <div class="tags">
+                <div class="skill-card" data-category="ml">
+                    <h3><i class="fas fa-code-branch" style="color: var(--accent);"></i> Core Frameworks</h3>
+                    <div class="tag-list">
                         <span class="tag">PyTorch</span>
                         <span class="tag">TensorFlow</span>
                         <span class="tag">Scikit-Learn</span>
-                        <span class="tag">OpenCV</span>
-                        <span class="tag">Python / C</span>
+                        <span class="tag">Pandas & NumPy</span>
                     </div>
                 </div>
 
-                <div class="skill-box" data-category="ops">
-                    <h3><i class="fas fa-cubes"></i> MLOps, Cloud & DevOps</h3>
-                    <div class="tags">
+                <div class="skill-card" data-category="ops">
+                    <h3><i class="fas fa-server" style="color: var(--accent);"></i> MLOps & Infrastructure</h3>
+                    <div class="tag-list">
                         <span class="tag">Docker</span>
                         <span class="tag">AWS (EC2/S3)</span>
-                        <span class="tag">Git & Linux</span>
+                        <span class="tag">Linux & Git</span>
                         <span class="tag">MongoDB & SQL</span>
-                        <span class="tag">Full Stack Development</span>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Projects Section with 3D Tilt FX -->
+        <!-- Featured Projects -->
         <section id="projects">
-            <div class="section-header">
-                <h2 class="section-title">Featured Projects</h2>
-                <p style="color: var(--text-sub); font-size: 0.9rem;">Tap card details for deep-dive specifications or GitHub repo links.</p>
-            </div>
-
+            <h2 class="section-title">Featured Projects</h2>
             <div class="projects-grid">
-                <div class="project-card tilt-card">
+                <div class="project-card">
                     <div>
                         <div class="project-type">Graduate Thesis Research</div>
                         <h3>Privacy-Preserving RPL Intrusion Detection</h3>
-                        <p>Decentralized Intrusion Detection System built for IoT edge devices operating under severe routing attacks and non-IID data distributions.</p>
-                    </div>
-                    <div>
-                        <div class="tags" style="margin-bottom: 1.2rem;">
+                        <p>Decentralized Intrusion Detection System engineered for IoT edge devices operating under non-IID data distributions and active routing attacks.</p>
+                        <div class="project-details" id="proj-1">
+                            Evaluated FedAvgM, FedProx, and Best-K aggregation strategies across RPL-IDS-Beh datasets using deep MLP architectures without centralizing node telemetry.
+                        </div>
+                        <div class="tag-list" style="margin-bottom: 1.25rem;">
                             <span class="tag">PyTorch</span>
                             <span class="tag">Flower</span>
                             <span class="tag">IoT Security</span>
                         </div>
-                        <div class="card-actions">
-                            <a class="read-more" onclick="openModal('modal1')">Explore Deep Dive <i class="fas fa-arrow-right"></i></a>
-                            <a href="https://github.com/Aakash001Chouhan/FL_INTRUSION_DETECTION_in_IOT" target="_blank" class="repo-link" title="View Source Code"><i class="fab fa-github"></i></a>
-                        </div>
+                    </div>
+                    <div class="project-actions">
+                        <button class="detail-toggle" onclick="toggleProject('proj-1', this)">
+                            <i class="fas fa-plus-circle"></i> Architecture
+                        </button>
+                        <a href="https://github.com/Aakash001Chouhan/FL_INTRUSION_DETECTION_in_IOT" target="_blank" class="project-link">GitHub <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
 
-                <div class="project-card tilt-card">
+                <div class="project-card">
                     <div>
-                        <div class="project-type">OFFLINE NLP AI</div>
+                        <div class="project-type">Automation Pipeline</div>
                         <h3>Personal AI Assistant</h3>
-                        <p>Intelligent personal assistant integrating Generative AI workflows, prompt engineering, and localized automation pipelines.</p>
-                    </div>
-                    <div>
-                        <div class="tags" style="margin-bottom: 1.2rem;">
+                        <p>Intelligent offline-capable personal assistant integrating custom NLP execution pipelines and structured prompt workflows.</p>
+                        <div class="project-details" id="proj-2">
+                            Designed modular intent parsing and local system automation triggers for low-latency voice and text command execution.
+                        </div>
+                        <div class="tag-list" style="margin-bottom: 1.25rem;">
                             <span class="tag">Python</span>
                             <span class="tag">NLP</span>
                         </div>
-                        <div class="card-actions">
-                            <a class="read-more" onclick="openModal('modal2')">Explore Deep Dive <i class="fas fa-arrow-right"></i></a>
-                            <a href="https://github.com/Aakash001Chouhan/personal-ai-assistant" target="_blank" class="repo-link" title="View Source Code"><i class="fab fa-github"></i></a>
-                        </div>
+                    </div>
+                    <div class="project-actions">
+                        <button class="detail-toggle" onclick="toggleProject('proj-2', this)">
+                            <i class="fas fa-plus-circle"></i> Architecture
+                        </button>
+                        <a href="https://github.com/Aakash001Chouhan/personal-ai-assistant" target="_blank" class="project-link">GitHub <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
 
-                <div class="project-card tilt-card">
+                <div class="project-card">
                     <div>
-                        <div class="project-type">Big Data & Time-Series</div>
+                        <div class="project-type">Time-Series & Analytics</div>
                         <h3>Electricity Consumption Forecasting</h3>
-                        <p>Multi-model machine learning framework engineering forecasts for regional and household power consumption trends.</p>
-                    </div>
-                    <div>
-                        <div class="tags" style="margin-bottom: 1.2rem;">
-                            <span class="tag">Python</span>
+                        <p>Multi-model machine learning framework analyzing complex household and regional energy consumption trends.</p>
+                        <div class="project-details" id="proj-3">
+                            Benchmarked ensemble regressors and lag-feature engineering pipelines to minimize RMSE across peak load intervals.
+                        </div>
+                        <div class="tag-list" style="margin-bottom: 1.25rem;">
                             <span class="tag">Scikit-Learn</span>
                             <span class="tag">Pandas</span>
                         </div>
-                        <div class="card-actions">
-                            <a class="read-more" onclick="openModal('modal3')">Explore Deep Dive <i class="fas fa-arrow-right"></i></a>
-                            <a href="https://github.com/Aakash001Chouhan/Predicting-Electricity-Consumption-Using-a-MultiModel-Machine-Learning-Framework" target="_blank" class="repo-link" title="View Source Code"><i class="fab fa-github"></i></a>
-                        </div>
+                    </div>
+                    <div class="project-actions">
+                        <button class="detail-toggle" onclick="toggleProject('proj-3', this)">
+                            <i class="fas fa-plus-circle"></i> Architecture
+                        </button>
+                        <a href="https://github.com/Aakash001Chouhan/Predicting-Electricity-Consumption-Using-a-MultiModel-Machine-Learning-Framework" target="_blank" class="project-link">GitHub <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Research Publications -->
-        <section id="publications">
-            <div class="section-header">
-                <h2 class="section-title">Research Publications</h2>
-            </div>
+        <!-- Research Publication -->
+        <section id="research">
+            <h2 class="section-title">Research Publication</h2>
             <div class="pub-card">
-                <div style="color: var(--accent); font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; margin-bottom: 0.5rem;">JOURNAL PUBLICATION</div>
-                <h3 style="font-size: clamp(1.2rem, 3vw, 1.5rem); margin-bottom: 0.8rem;">Privacy-Preserving Intrusion Detection for IoT Networks Using Federated Learning</h3>
-                <p style="color: var(--text-sub); font-size: 0.9rem; margin-bottom: 0.8rem;"><strong>Authors:</strong> Aakash Chouhan, Dr. Mukul Shukla, Dr. Puja Gupta</p>
-                <p style="font-size: 0.92rem; color: var(--text-main); margin-bottom: 1.2rem;">
-                    Published in <em>International Journal for Multidisciplinary Research (IJFMR)</em>, Vol. 8, Issue 3 (May 10, 2026). Explores decentralized edge learning to prevent cyber attacks on resource-constrained IoT systems without centralizing data.
+                <div class="project-type" style="margin-bottom: 0.5rem;">IJFMR Journal • May 2026</div>
+                <h3 style="font-size: 1.25rem; margin-bottom: 0.75rem;">Privacy-Preserving Intrusion Detection for IoT Networks Using Federated Learning</h3>
+                <p style="color: var(--text-sub); font-size: 0.92rem; margin-bottom: 1.5rem;">
+                    Co-authored with Dr. Mukul Shukla and Dr. Puja Gupta. Evaluates decentralized edge training configurations to prevent cyber attacks on resource-constrained networks without centralizing sensitive raw data.
                 </p>
-                <a href="https://www.ijfmr.com/research-paper.php?id=78035" target="_blank" class="btn btn-secondary" style="padding: 0.6rem 1.2rem; font-size: 0.85rem; width: auto;"><i class="fas fa-external-link-alt"></i> View Published Paper</a>
+                <a href="https://www.ijfmr.com/research-paper.php?id=78035" target="_blank" class="btn btn-outline" style="font-size: 0.85rem; padding: 0.5rem 1.2rem;"><i class="fas fa-external-link-alt"></i> View Paper</a>
             </div>
         </section>
 
-        <!-- Education & Credentials Timeline -->
-        <section id="education">
-            <div class="section-header">
-                <h2 class="section-title">Education & Credentials</h2>
+        <!-- Interactive Education Timeline -->
+        <section id="education" style="border-bottom: none;">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem;">
+                <h2 class="section-title" style="margin-bottom: 0;">Academic Background</h2>
+              
             </div>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.5rem;">
-                <div style="background: var(--surface-1); border: 1px solid var(--surface-border); border-radius: 16px; padding: 1.5rem;">
-                    <h3 style="color: var(--primary); margin-bottom: 1.2rem; font-size: 1.1rem;"><i class="fas fa-graduation-cap"></i> Academic Background</h3>
-                    
-                    <div style="margin-bottom: 1.2rem;">
-                        <h4 style="font-size: 1rem;">M.Tech in Information Technology</h4>
-                        <p style="font-size: 0.82rem; color: var(--text-sub);">SGSITS, Indore (2024–2026) | CGPA: 8.23</p>
-                    </div>
 
-                    <div style="margin-bottom: 1.2rem;">
-                        <h4 style="font-size: 1rem;">B.Tech in Computer Science</h4>
-                        <p style="font-size: 0.82rem; color: var(--text-sub);">Medi-Caps University, Indore (2021–2024) | CGPA: 7.69</p>
+            <div class="edu-grid">
+                <!-- M.Tech -->
+                <div class="edu-card" onclick="toggleEdu(this)">
+                    <div class="edu-header">
+                        <h3 style="font-size: 1.05rem;">M.Tech in Information Technology</h3>
+                        <span class="edu-year">2024–2026</span>
                     </div>
-
-                    <div>
-                        <h4 style="font-size: 1rem;">Diploma in Electrical Engineering</h4>
-                        <p style="font-size: 0.82rem; color: var(--text-sub);">Shri Vaishnav Polytechnic College (2018–2021) | CGPA: 7.21</p>
+                    <p style="font-size: 0.85rem; color: var(--text-sub); margin-top: 0.25rem;">SGSITS, Indore</p>
+                    <div class="edu-cgpa">
+                        <span>CGPA: 8.23</span>
+                        <i class="fas fa-chevron-down" style="font-size: 0.75rem; color: var(--text-sub);"></i>
+                    </div>
+                    <div class="edu-extra">
+                        Specialized in Federated Learning, Distributed Systems, Deep Learning, and IoT Network Security. Completed dissertation on decentralized RPL intrusion detection.
                     </div>
                 </div>
 
-                <div style="background: var(--surface-1); border: 1px solid var(--surface-border); border-radius: 16px; padding: 1.5rem;">
-                    <h3 style="color: var(--accent); margin-bottom: 1.2rem; font-size: 1.1rem;"><i class="fas fa-certificate"></i> Certifications</h3>
-                    <div style="display: flex; flex-direction: column; gap: 0.9rem;">
-                        <div class="cert-item">
-                            <div>
-                                <strong style="font-size: 0.95rem;">Google Advanced Data Analytics</strong>
-                                <div style="font-size: 0.8rem; color: var(--text-sub);">Coursera • ML & Python Analytics</div>
-                                <a href="https://coursera.org/verify/professional-cert/F6A3DWWCY28R" target="_blank" class="cert-link"><i class="fas fa-external-link-alt"></i> Verify Certificate</a>
-                            </div>
-                        </div>
+                <!-- B.Tech -->
+                <div class="edu-card" onclick="toggleEdu(this)">
+                    <div class="edu-header">
+                        <h3 style="font-size: 1.05rem;">B.Tech in Computer Science</h3>
+                        <span class="edu-year">2021–2024</span>
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--text-sub); margin-top: 0.25rem;">Medi-Caps University, Indore</p>
+                    <div class="edu-cgpa">
+                        <span>CGPA: 7.69</span>
+                        <i class="fas fa-chevron-down" style="font-size: 0.75rem; color: var(--text-sub);"></i>
+                    </div>
+                    <div class="edu-extra">
+                        Core focus on Algorithms, Operating Systems, Database Management, Machine Learning fundamentals, and Full-Stack software engineering.
+                    </div>
+                </div>
 
-                        <div class="cert-item">
-                            <div>
-                                <strong style="font-size: 0.95rem;">Google Business Intelligence</strong>
-                                <div style="font-size: 0.8rem; color: var(--text-sub);">Coursera • SQL Analytics & Visualization</div>
-                                <a href="https://coursera.org/verify/professional-cert/99KDC7HZRZ7H" target="_blank" class="cert-link"><i class="fas fa-external-link-alt"></i> Verify Certificate</a>
-                            </div>
-                        </div>
-
-                        <div class="cert-item">
-                            <div>
-                                <strong style="font-size: 0.95rem;">Introduction to Artificial Intelligence (AI)</strong>
-                                <div style="font-size: 0.8rem; color: var(--text-sub);">IBM • Generative AI & ML Concepts</div>
-                                <a href="https://coursera.org/verify/XM3YZEE54NTM" target="_blank" class="cert-link"><i class="fas fa-external-link-alt"></i> Verify Certificate</a>
-                            </div>
-                        </div>
-
-                        <div class="cert-item">
-                            <div>
-                                <strong style="font-size: 0.95rem;">MLOps with AWS</strong>
-                                <div style="font-size: 0.8rem; color: var(--text-sub);">Udemy • Docker, DevOps & Cloud Pipelines</div>
-                                <a href="https://ude.my/UC-21e9b20c-1155-416a-87fc-40e4853e5d7a" target="_blank" class="cert-link"><i class="fas fa-external-link-alt"></i> Verify Certificate</a>
-                            </div>
-                        </div>
+                <!-- Diploma -->
+                <div class="edu-card" onclick="toggleEdu(this)">
+                    <div class="edu-header">
+                        <h3 style="font-size: 1.05rem;">Diploma in Electrical Engineering</h3>
+                        <span class="edu-year">2018–2021</span>
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--text-sub); margin-top: 0.25rem;">SVPC, Indore</p>
+                    <div class="edu-cgpa">
+                        <span>CGPA: 7.73</span>
+                        <i class="fas fa-chevron-down" style="font-size: 0.75rem; color: var(--text-sub);"></i>
+                    </div>
+                    <div class="edu-extra">
+                        Built strong hardware fundamentals in Power Systems, Microcontrollers, Embedded Electronics, and Circuit Analysis—bridging physical IoT systems with AI.
                     </div>
                 </div>
             </div>
@@ -933,166 +792,82 @@
 
     </div>
 
-    <!-- Modals / Mobile Bottom Sheets -->
-    <div id="modal1" class="modal" onclick="closeModalOnBg(event, 'modal1')">
-        <div class="modal-content">
-            <span class="close-modal" onclick="closeModal('modal1')">&times;</span>
-            <h2 style="margin-bottom: 1rem; color: var(--primary); font-size: 1.3rem;">Privacy-Preserving RPL Intrusion Detection</h2>
-            <ul style="padding-left: 1.2rem; color: var(--text-main); margin-bottom: 1.5rem; font-size: 0.92rem;">
-                <li style="margin-bottom: 0.5rem;">Designed hybrid aggregation strategies using <strong>FedAvgM</strong>, <strong>FedProx</strong>, and <strong>Best-K client selection</strong> algorithms.</li>
-                <li style="margin-bottom: 0.5rem;">Handled non-IID data distribution and network bottlenecks in distributed IoT client nodes.</li>
-                <li>Built simulation architectures in PyTorch and Flower without centralizing edge data.</li>
-            </ul>
-            <a href="https://github.com/Aakash001Chouhan/FL_INTRUSION_DETECTION_in_IOT" target="_blank" class="btn btn-primary"><i class="fab fa-github"></i> View GitHub Repository</a>
-        </div>
-    </div>
-
-    <div id="modal2" class="modal" onclick="closeModalOnBg(event, 'modal2')">
-        <div class="modal-content">
-            <span class="close-modal" onclick="closeModal('modal2')">&times;</span>
-            <h2 style="margin-bottom: 1rem; color: var(--primary); font-size: 1.3rem;">Personal AI Assistant</h2>
-            <ul style="padding-left: 1.2rem; color: var(--text-main); margin-bottom: 1.5rem; font-size: 0.92rem;">
-                <li style="margin-bottom: 0.5rem;">Architected an AI assistant framework integrating LLMs with task automation capabilities.</li>
-                <li>Designed prompt engineering strategies to process natural language inputs into actionable context.</li>
-            </ul>
-            <a href="https://github.com/Aakash001Chouhan/personal-ai-assistant" target="_blank" class="btn btn-primary"><i class="fab fa-github"></i> View GitHub Repository</a>
-        </div>
-    </div>
-
-    <div id="modal3" class="modal" onclick="closeModalOnBg(event, 'modal3')">
-        <div class="modal-content">
-            <span class="close-modal" onclick="closeModal('modal3')">&times;</span>
-            <h2 style="margin-bottom: 1rem; color: var(--primary); font-size: 1.3rem;">Electricity Consumption Forecasting</h2>
-            <ul style="padding-left: 1.2rem; color: var(--text-main); margin-bottom: 1.5rem; font-size: 0.92rem;">
-                <li style="margin-bottom: 0.5rem;">Built predictive models for demand forecasting and grid management using multi-model machine learning.</li>
-                <li>Applied time-series pre-processing, rolling statistics, and feature engineering.</li>
-            </ul>
-            <a href="https://github.com/Aakash001Chouhan/Predicting-Electricity-Consumption-Using-a-MultiModel-Machine-Learning-Framework" target="_blank" class="btn btn-primary"><i class="fab fa-github"></i> View GitHub Repository</a>
-        </div>
-    </div>
-
-    <!-- Footer -->
     <footer>
-        <div class="social-grid">
-            <a href="https://github.com/Aakash001Chouhan" target="_blank" class="social-btn"><i class="fab fa-github"></i></a>
-            <a href="https://www.linkedin.com/in/aakash-chouhan/" target="_blank" class="social-btn"><i class="fab fa-linkedin"></i></a>
-            <a href="mailto:aakashchouhan0802@gmail.com" class="social-btn"><i class="fas fa-envelope"></i></a>
+        <div class="container">
+            <p>&copy; 2026 Aakash Chouhan. Engineered for performance.</p>
         </div>
-        <p style="color: var(--text-sub); font-size: 0.85rem;">© 2026 Aakash Chouhan. Hosted via GitHub Pages.</p>
     </footer>
 
     <!-- Interactive Scripts -->
     <script>
-        // Track Mouse Glow Ambient Accent
-        window.addEventListener('mousemove', (e) => {
-            document.documentElement.style.setProperty('--mouse-x', `${e.clientX}px`);
-            document.documentElement.style.setProperty('--mouse-y', `${e.clientY}px`);
-        });
+        // Skill Filtering
+        function filterSkills(category, event) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
 
-        // Interactive 3D Card Tilt Effect for Desktop/Tablet
-        const cards = document.querySelectorAll('.tilt-card');
-        cards.forEach(card => {
-            card.addEventListener('mousemove', (e) => {
-                if (window.innerWidth < 768) return;
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                const centerX = rect.width / 2;
-                const centerY = rect.height / 2;
-                const rotateX = (centerY - y) / 12;
-                const rotateY = (x - centerX) / 12;
-
-                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
-            });
-
-            card.addEventListener('mouseleave', () => {
-                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
-            });
-        });
-
-        // Mobile Nav Drawer Toggle
-        function toggleNav() {
-            const navLinks = document.getElementById('nav-links');
-            const icon = document.getElementById('nav-icon');
-            navLinks.classList.toggle('active');
-            if (navLinks.classList.contains('active')) {
-                icon.className = 'fas fa-times';
-            } else {
-                icon.className = 'fas fa-bars';
-            }
-        }
-
-        function closeNav() {
-            document.getElementById('nav-links').classList.remove('active');
-            document.getElementById('nav-icon').className = 'fas fa-bars';
-        }
-
-        // Skill Filter Logic
-        function filterSkills(category, btnElement) {
-            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-            btnElement.classList.add('active');
-
-            document.querySelectorAll('.skill-box').forEach(box => {
-                if (category === 'all' || box.getAttribute('data-category') === category) {
-                    box.style.display = 'block';
+            const cards = document.querySelectorAll('.skill-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'block';
                 } else {
-                    box.style.display = 'none';
+                    card.style.display = 'none';
                 }
             });
         }
 
-        // Modals & Bottom Sheets
-        function openModal(id) { document.getElementById(id).style.display = 'flex'; }
-        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
-        function closeModalOnBg(e, id) {
-            if (e.target.id === id) closeModal(id);
+        // Expandable Project Details
+        function toggleProject(id, btn) {
+            const box = document.getElementById(id);
+            const isOpen = box.classList.toggle('open');
+            btn.innerHTML = isOpen 
+                ? '<i class="fas fa-minus-circle"></i> Hide' 
+                : '<i class="fas fa-plus-circle"></i> Architecture';
         }
 
-        // Particle Canvas Background Loop
-        const canvas = document.getElementById('canvas-bg');
-        const ctx = canvas.getContext('2d');
-        let particles = [];
-
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
-
-        class Particle {
-            constructor() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
-                this.size = Math.random() * 1.5 + 0.5;
-                this.speedX = Math.random() * 0.4 - 0.2;
-                this.speedY = Math.random() * 0.4 - 0.2;
-            }
-            update() {
-                this.x += this.speedX;
-                this.y += this.speedY;
-                if (this.x > canvas.width) this.x = 0;
-                if (this.x < 0) this.x = canvas.width;
-                if (this.y > canvas.height) this.y = 0;
-                if (this.y < 0) this.y = canvas.height;
-            }
-            draw() {
-                ctx.fillStyle = 'rgba(59, 130, 246, 0.25)';
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fill();
+        // Expandable Education Cards
+        function toggleEdu(card) {
+            const wasActive = card.classList.contains('active');
+            document.querySelectorAll('.edu-card').forEach(c => {
+                c.classList.remove('active');
+                c.querySelector('.fa-chevron-down, .fa-chevron-up')?.classList.replace('fa-chevron-up', 'fa-chevron-down');
+            });
+            if (!wasActive) {
+                card.classList.add('active');
+                card.querySelector('.fa-chevron-down')?.classList.replace('fa-chevron-down', 'fa-chevron-up');
             }
         }
 
-        const count = window.innerWidth < 768 ? 30 : 60;
-        for (let i = 0; i < count; i++) particles.push(new Particle());
+        // Interactive Terminal Commands
+        const terminalResponses = {
+            education: {
+                cmd: './education.sh',
+                out: '[2024-2026] M.Tech IT @ SGSITS Indore (8.23)<br>[2021-2024] B.Tech CSE @ Medi-Caps (7.69)<br>[2018-2021] Diploma EE @ SVPC Indore (7.73)'
+            },
+            stack: {
+                cmd: 'cat stack.json',
+                out: '{ "ml": ["PyTorch", "Flower", "Scikit-Learn"], "ops": ["Docker", "AWS", "Linux"], "domain": ["Federated Learning", "IoT Security", "NLP"] }'
+            },
+            research: {
+                cmd: 'cat publication.md',
+                out: 'Published in IJFMR (May 2026): "Privacy-Preserving Intrusion Detection for IoT Networks Using Federated Learning"'
+            }
+        };
 
-        function animateParticles() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            particles.forEach(p => { p.update(); p.draw(); });
-            requestAnimationFrame(animateParticles);
+        function runTerminalCmd(key) {
+            const term = document.getElementById('terminal-output');
+            if (key === 'clear') {
+                term.innerHTML = '<div class="t-line">> <span class="t-cmd">ready...</span></div>';
+                return;
+            }
+            const item = terminalResponses[key];
+            if (item) {
+                term.innerHTML += `
+                    <div class="t-line">> <span class="t-cmd">${item.cmd}</span></div>
+                    <div class="t-output">${item.out}</div>
+                `;
+                term.scrollTop = term.scrollHeight;
+            }
         }
-        animateParticles();
     </script>
 </body>
 </html>
